@@ -3,13 +3,13 @@ from sqlalchemy.orm import Session
 from app.api.deps import get_db
 from app.schemas.user import CreateUserRequest, CreateUserResponse
 
-router = APIRouter(prefix="/user", tags=["User"])
+router = APIRouter(prefix="/users", tags=["User"])
 
 @router.post("/")
 async def create_user(data: CreateUserRequest, db: Session = Depends(get_db)):
-    db.add(data)
+    res = db.add(data)
     db.commit()
-    db.refresh()
+    db.refresh(data)
     
-    return CreateUserResponse(data)
+    return res
 

@@ -1,11 +1,11 @@
 
-from pydantic import BaseConfig, Field
+from pydantic import BaseModel, Field
 
-class CreateUserRequest(BaseConfig):
+class CreateUserRequest(BaseModel):
     name: str = Field(..., min_length=2, max_length=255)
     email: str = Field(..., min_length=5, max_length=255)
 
-class BaseUser(BaseConfig):
+class BaseUser(BaseModel):
     id: str = Field(...)
     name: str = Field(..., min_length=2, max_length=255)
     email: str = Field(..., min_length=5, max_length=255)

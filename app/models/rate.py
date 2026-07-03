@@ -2,7 +2,8 @@ from datetime import datetime
 from sqlalchemy import String, Float, DateTime, Integer
 from sqlalchemy.orm import Mapped, mapped_column
 from pydantic import BaseModel
-class Rate(BaseModel):
+from app.database import Base
+class Rate(Base):
     id: Mapped[str] = mapped_column(String, primary_key=True, index=True)
     userId: Mapped[str] = mapped_column(String, nullable=False)
     type: Mapped[str] = mapped_column(String, nullable=False)
