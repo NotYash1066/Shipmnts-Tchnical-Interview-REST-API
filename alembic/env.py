@@ -24,7 +24,7 @@ from app.config import settings
 from app.database import Base
 
 # Discover all models so Alembic can detect changes
-import app.models  # noqa: F401 – triggers model registration
+import app.schemas  # noqa: F401 – triggers model registration
 
 # Override the database URL from our settings
 config.set_main_option("sqlalchemy.url", settings.database_url)
